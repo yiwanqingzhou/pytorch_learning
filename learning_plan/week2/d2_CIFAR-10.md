@@ -27,39 +27,39 @@
 
 ## A. 输入（1h）
 
-- [ ] 官方 **Training a Classifier**（CIFAR-10）教程，继续读中文翻译（约30分钟）。它会带你走完：加载数据、定义小 CNN、训练、测试，整套流程你已经熟悉，重点看**数据形状从 `(3, 32, 32)` 如何走到分类输出**，以及 `Normalize` 的写法
-- [ ] 搜 "overfitting train test accuracy gap" 或看李沐书中相关章节（约20分钟），只需要理解"训练准确率远高于测试准确率"意味着什么。（《动手学深度学习》第4章「多层感知机」中的 4.4「模型选择、欠拟合和过拟合」，网站是 `zh.d2l.ai`）
-- [ ] 10 分钟：用 CS231n 笔记或自己推导，算一下这个网络每层的输出尺寸，为 B 做准备
+- [x] 官方 **Training a Classifier**（CIFAR-10）教程，继续读中文翻译（约30分钟）。它会带你走完：加载数据、定义小 CNN、训练、测试，整套流程你已经熟悉，重点看**数据形状从 `(3, 32, 32)` 如何走到分类输出**，以及 `Normalize` 的写法
+- [x] 搜 "overfitting train test accuracy gap" 或看李沐书中相关章节（约20分钟），只需要理解"训练准确率远高于测试准确率"意味着什么。（《动手学深度学习》第4章「多层感知机」中的 4.4「模型选择、欠拟合和过拟合」，网站是 `zh.d2l.ai`）
+- [x] 10 分钟：用 CS231n 笔记或自己推导，算一下这个网络每层的输出尺寸，为 B 做准备
 
 ## B. 动手（2h）
 
 **任务1：基线（30分钟）**
 
-- [ ] 加载 `torchvision.datasets.CIFAR10`，只做 `ToTensor()` 和 `Normalize`
+- [x] 加载 `torchvision.datasets.CIFAR10`，只做 `ToTensor()` 和 `Normalize`
   - 均值和标准差可以用常见的值：`(0.4914, 0.4822, 0.4465)` 和 `(0.2470, 0.2435, 0.2616)`，这是社区常用的 CIFAR-10 统计值，我是凭记忆给的，你也可以用代码自己算一遍对照
-- [ ] `DataLoader` 加上 `num_workers=4`（Linux 上可以放心用），batch size 128
-- [ ] 模型：两三层卷积 + 池化 + 全连接，输入通道是 **3**（不是 MNIST 的 1），最后输出 10 类。自己先算 Flatten 的维度
-- [ ] 搬到 GPU，训练 10 个 epoch
-- [ ] **每个 epoch 同时记录训练准确率和测试准确率**，训练结束后画成曲线，观察两条线是否分开，这就是过拟合的样子
-- [ ] 额外：用 `num_workers=0` 和 `num_workers=4` 各跑一个 epoch，对比耗时，验证你上周对数据瓶颈的判断
+- [x] `DataLoader` 加上 `num_workers=4`（Linux 上可以放心用），batch size 128
+- [x] 模型：两三层卷积 + 池化 + 全连接，输入通道是 **3**（不是 MNIST 的 1），最后输出 10 类。自己先算 Flatten 的维度
+- [x] 搬到 GPU，训练 10 个 epoch
+- [x] **每个 epoch 同时记录训练准确率和测试准确率**，训练结束后画成曲线，观察两条线是否分开，这就是过拟合的样子
+- [x] 额外：用 `num_workers=0` 和 `num_workers=4` 各跑一个 epoch，对比耗时，验证你上周对数据瓶颈的判断
 
 **任务2：数据增强（20分钟）**
 
-- [ ] 训练集的 transform 加上 `RandomHorizontalFlip()` 和 `RandomCrop(32, padding=4)`，测试集保持不变
-- [ ] 同样训练 10 个 epoch，记录曲线，对比任务1：训练准确率会不会下降？测试准确率呢？两条线的间隙有没有缩小？
+- [x] 训练集的 transform 加上 `RandomHorizontalFlip()` 和 `RandomCrop(32, padding=4)`，测试集保持不变
+- [x] 同样训练 10 个 epoch，记录曲线，对比任务1：训练准确率会不会下降？测试准确率呢？两条线的间隙有没有缩小？
 
 **任务3：加 BatchNorm（20分钟）**
 
-- [ ] 在每个卷积层之后、ReLU 之前加 `nn.BatchNorm2d(通道数)`
-- [ ] 训练 10 个 epoch，记录曲线
-- [ ] **注意：** BatchNorm 训练和评估时行为不同，上周我们讲过 `model.train()` 和 `model.eval()`，今天你会真正看到它们的区别。评估前必须 `model.eval()`，评估完切回 `model.train()`。可以故意去掉 `eval()`，看测试结果会怎样
+- [x] 在每个卷积层之后、ReLU 之前加 `nn.BatchNorm2d(通道数)`
+- [x] 训练 10 个 epoch，记录曲线
+- [x] **注意：** BatchNorm 训练和评估时行为不同，上周我们讲过 `model.train()` 和 `model.eval()`，今天你会真正看到它们的区别。评估前必须 `model.eval()`，评估完切回 `model.train()`。可以故意去掉 `eval()`，看测试结果会怎样
 
 **任务4：学习率与优化器（30分钟）**
 
 在你认为最好的那个版本上，每次只改一个变量，训练 10 个 epoch：
 
-- [ ] 学习率：Adam 的 0.01、0.001、0.0001
-- [ ] 优化器：Adam(lr=1e-3) 对比 SGD(lr=0.01, momentum=0.9)
+- [x] 学习率：Adam 的 0.01、0.001、0.0001
+- [x] 优化器：Adam(lr=1e-3) 对比 SGD(lr=0.01, momentum=0.9)
 
 **机动 20 分钟：** 补做没完成的，或者重跑结果异常的实验。
 
