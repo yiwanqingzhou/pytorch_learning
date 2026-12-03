@@ -28,6 +28,8 @@
   
 - **downsample**：形状对不上时，捷径用 `1×1` 卷积（+`BN`）把 `x` 调成和 `f(x)` 一样的通道数和尺寸。
 
-- **每个 layer 有 2 个块**（ResNet18 的设计选择，ResNet34/50 是 3、4、6、3）。第一个块"换挡"（通道翻倍、尺寸减半，有 downsample），第二个块在新形状上直接加工。layer1 例外，输入输出都是 64 通道，两个块都没有 downsample。
+- `ResNet18` **每个 layer 有 2 个块 (BasicBlock)**。第一个块"换挡"（通道翻倍、尺寸减半，有 downsample），第二个块在新形状上直接加工。layer1 例外，输入输出都是 64 通道，两个块都没有 downsample。
 
-- ResNet18 **不是 Sequential**，而是自定义 `nn.Module`：各层存成属性（`conv1`、`bn1`、`layer1`~`layer4`、`avgpool`、`fc`），`forward` 里自己写数据流动。因为有残差连接，不是一条直线。
+- `ResNet50` 等更深的网络用的是**Bottleneck**。也是在每个layer的第一个块里加入了downsample。
+
+- ResNet **不是 Sequential**，而是自定义 `nn.Module`：各层存成属性（`conv1`、`bn1`、`layer1`~`layer4`、`avgpool`、`fc`），`forward` 里自己写数据流动。因为有残差连接，不是一条直线。
