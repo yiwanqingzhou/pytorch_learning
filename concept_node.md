@@ -33,3 +33,7 @@
 - `ResNet50` 等更深的网络用的是**Bottleneck**。也是在每个layer的第一个块里加入了downsample。
 
 - ResNet **不是 Sequential**，而是自定义 `nn.Module`：各层存成属性（`conv1`、`bn1`、`layer1`~`layer4`、`avgpool`、`fc`），`forward` 里自己写数据流动。因为有残差连接，不是一条直线。
+
+## Attention
+
+[Attention Note](./daily_tasks/week2/d5_note.md)
