@@ -18,6 +18,14 @@
 
 - `Normalize()` 要求输入是 tensor，且要求浮点、通道在前；所以必须放在 `ToTensor()`后面
 
+## AMP
+
+[AMP Note](./daily_tasks/week2/d4_note.md)
+
+## CNN
+
+[CNN Note](./daily_tasks/week2/d1_note.md)
+
 ## ResNet
 
 **残差块**：`out = f(x) + x`
